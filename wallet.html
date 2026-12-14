@@ -112,4 +112,19 @@ document.getElementById('coins').after(grafiek);
 grafiek.scrollIntoView({behavior:'smooth'});
 }
 });
+function muntlogos() {
+  document.querySelectorAll('#coins .row b').forEach(b => {
+    if (b.querySelector('img')) return;
+    const munt = b.textContent.trim().toLowerCase();
+    const img = document.createElement('img');
+    img.src = munt === 'sra'
+      ? document.querySelector('header img, .logo img, img')?.src || ''
+      : 'https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/32/color/' + munt + '.png';
+    img.style = 'width:26px;height:26px;vertical-align:middle;margin-right:10px;';
+    img.onerror = () => img.remove();
+    b.prepend(img);
+  });
+}
+muntlogos();
+new MutationObserver(muntlogos).observe(document.getElementById('coins'), {childList:true});
 </script></body></html>
