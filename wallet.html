@@ -123,7 +123,12 @@ menu.innerHTML = `
 <button onclick="this.closest('dialog').close()">Sluiten</button>
 `;
 document.body.appendChild(menu);
-menu.addEventListener('close', () => menu.remove());
+const keuze = menu.querySelector('#valuta');
+keuze.value = localStorage.getItem('sraValuta') || 'eur';
+keuze.onchange = () => {
+  localStorage.setItem('sraValuta', keuze.value);
+};
+    menu.addEventListener('close', () => menu.remove());
 menu.showModal();
 } else {
     alert(name + ': dit is een demonstratie.');
