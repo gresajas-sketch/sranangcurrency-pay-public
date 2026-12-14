@@ -111,7 +111,13 @@ menu.style.cssText = 'background:#123d30;color:white;border:1px solid gold;borde
 menu.innerHTML = `
 <h2 style="color:#d4af37">Instellingen</h2>
 <p>🌐 Taal: Nederlands</p>
-<p>💶 Valuta: EUR</p>
+<p>💵 Valuta:
+<select id="valuta">
+<option value="eur">EUR</option>
+<option value="usd">USD</option>
+<option value="srd">SRD</option>
+</select>
+</p>
 <p>🔒 Beveiliging: Demo</p>
 <p>📱 Versie: 1.0</p>
 <button onclick="this.closest('dialog').close()">Sluiten</button>
