@@ -100,6 +100,10 @@ document.getElementById('coins').addEventListener('click', function(e) {
   const rij = e.target.closest('.row');
   if (!rij) return;
   const munt = rij.querySelector('b')?.textContent;
-  if (munt) alert('Koersgrafiek: ' + munt);
+  if (munt === 'SRA') {
+  alert('SRA: Coming Soon');
+} else if (munt) {
+  window.open('https://www.tradingview.com/symbols/' + munt + 'USD/', '_blank');
+}
 });
 </script></body></html>
