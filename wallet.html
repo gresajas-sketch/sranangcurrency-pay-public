@@ -80,10 +80,13 @@ fetch('https://api.coingecko.com/api/v3/simple/price?ids=solana,bitcoin,ethereum
   '<div class="row"><b>SRA</b><span>Coming Soon</span></div>' +
   Object.entries(munten).map(([naam,id]) =>
     '<div class="row"><b>'+naam+'</b><span>'+
-    (typeof d[id]?.eur === 'number' ?
-    d[id].eur.toLocaleString('nl-BE',{style:'currency',currency:'EUR',maximumFractionDigits:6}) :
-    'Niet beschikbaar')+
-    '<br><small style="color:'+(d[id]?.eur_24h_change>=0?'#4ade80':'#ff5555')+'">'+(Number.isFinite(d[id]?.eur_24h_change)?(d[id].eur_24h_change>0?'+':'')+d[id].eur_24h_change.toFixed(2)+'% (24u)':'—')+'</small></span></div>'
+    (typeof d[id]?.[localStorage.getItem('sraValuta') || 'eur'] === 'number' ?
+d[id][localStorage.getItem('sraValuta') || 'eur'].toLocaleString('nl-BE',{
+style:'currency',
+currency:(localStorage.getItem('sraValuta') || 'eur').toUpperCase(),
+maximumFractionDigits:6
+}) : 'Niet beschikbaar')+
+'</span></div>'
   ).join('');
 let status = document.getElementById('marktstatus');
 if (!status) {
