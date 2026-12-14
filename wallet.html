@@ -47,6 +47,17 @@ function action(name) {
   const bedrag = prompt('Voer een testbedrag in SRA in:');
   if (!bedrag || !Number.isFinite(Number(bedrag)) || Number(bedrag) <= 0) return;
   alert('QR-betaaldemo: ' + bedrag + ' SRA. Geen echte betaling uitgevoerd.');
+} else if (name === 'Swap') {
+  const munt = prompt('Wissel SRA naar SOL of USDC:');
+  if (!munt) return;
+  const doel = munt.trim().toUpperCase();
+  if (!['SOL', 'USDC'].includes(doel)) {
+    alert('Kies SOL of USDC.');
+    return;
+  }
+  const bedrag = prompt('Hoeveel SRA wil je wisselen?');
+  if (!bedrag || !Number.isFinite(Number(bedrag)) || Number(bedrag) <= 0) return;
+  alert('Swap demo: ' + bedrag + ' SRA naar ' + doel + '. Geen echte transactie.');
 } else {
     alert(name + ': dit is een demonstratie.');
   }
