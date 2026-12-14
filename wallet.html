@@ -83,7 +83,7 @@ fetch('https://api.coingecko.com/api/v3/simple/price?ids=solana,bitcoin,ethereum
     (typeof d[id]?.eur === 'number' ?
     d[id].eur.toLocaleString('nl-BE',{style:'currency',currency:'EUR',maximumFractionDigits:6}) :
     'Niet beschikbaar')+
-    '</span></div>'
+    '<br><small style="color:'+(d[id]?.eur_24h_change>=0?'#4ade80':'#ff5555')+'">'+(Number.isFinite(d[id]?.eur_24h_change)?(d[id].eur_24h_change>0?'+':'')+d[id].eur_24h_change.toFixed(2)+'% (24u)':'—')+'</small></span></div>'
   ).join('');
 })
 .catch(() => alert('Koersen tijdelijk niet beschikbaar. Probeer later opnieuw.'));
