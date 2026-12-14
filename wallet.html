@@ -60,7 +60,33 @@ function action(name) {
   if (!bedrag || !Number.isFinite(Number(bedrag)) || Number(bedrag) <= 0) return;
   alert('Swap demo: ' + bedrag + ' SRA naar ' + doel + '. Geen echte transactie.');
 } else if (name === 'Koersen') {
-  alert('SRA: Geen marktprijs beschikbaar in deze demo.\nSOL, BTC, ETH en USDC: Live koersen nog niet gekoppeld.');
+fetch('https://api.coingecko.com/api/v3/simple/price?ids=solana,bitcoin,ethereum,tether,usd-coin,binancecoin,ripple,dogecoin&vs_currencies=eur')
+.then(r => {
+  if (!r.ok) throw new Error('API');
+  return r.json();
+})
+.then(d => {
+  const munten = {
+    SOL:'solana',
+    BTC:'bitcoin',
+    ETH:'ethereum',
+    USDT:'tether',
+    USDC:'usd-coin',
+    BNB:'binancecoin',
+    XRP:'ripple',
+    DOGE:'dogecoin'
+  };
+  document.getElementById('coins').innerHTML =
+  '<div class="row"><b>SRA</b><span>Coming Soon</span></div>' +
+  Object.entries(munten).map(([naam,id]) =>
+    '<div class="row"><b>'+naam+'</b><span>'+
+    (typeof d[id]?.eur === 'number' ?
+    d[id].eur.toLocaleString('nl-BE',{style:'currency',currency:'EUR',maximumFractionDigits:6}) :
+    'Niet beschikbaar')+
+    '</span></div>'
+  ).join('');
+})
+.catch(() => alert('Koersen tijdelijk niet beschikbaar. Probeer later opnieuw.'));
 } else if (name === 'Instellingen') {
   alert('Sranangcurrency Pay\nVersie: 1.0 Demo\nTaal: Nederlands\nValuta: EUR\nNetwerk: Solana (niet verbonden)\nGeen echt geld.');
 } else {
