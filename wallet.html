@@ -106,7 +106,19 @@ status.style.color = '#4ade80';
   s.textContent = '🔴 Koersupdate mislukt - koersen mogelijk verouderd';
 })
 } else if (name === 'Instellingen') {
-  alert('Sranangcurrency Pay\nVersie: 1.0 Demo\nTaal: Nederlands\nValuta: EUR\nNetwerk: Solana (niet verbonden)\nGeen echt geld.');
+const menu = document.createElement('dialog');
+menu.style.cssText = 'background:#123d30;color:white;border:1px solid gold;border-radius:20px;padding:25px;width:80%;max-width:350px;';
+menu.innerHTML = `
+<h2 style="color:#d4af37">Instellingen</h2>
+<p>🌐 Taal: Nederlands</p>
+<p>💶 Valuta: EUR</p>
+<p>🔒 Beveiliging: Demo</p>
+<p>📱 Versie: 1.0</p>
+<button onclick="this.closest('dialog').close()">Sluiten</button>
+`;
+document.body.appendChild(menu);
+menu.addEventListener('close', () => menu.remove());
+menu.showModal();
 } else {
     alert(name + ': dit is een demonstratie.');
   }
