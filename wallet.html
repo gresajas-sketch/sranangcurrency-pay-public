@@ -94,7 +94,16 @@ if (!status) {
 }
 status.textContent = '🟢 Marktgegevens bijgewerkt: ' + new Date().toLocaleTimeString('nl-BE');
 })
-.catch(() => alert('Koersen tijdelijk niet beschikbaar. Probeer later opnieuw.'));
+.catch(() => {
+  let s = document.getElementById('marktstatus');
+  if (!s) {
+    s = document.createElement('p');
+    s.id = 'marktstatus';
+    document.getElementById('coins').before(s);
+  }
+  s.style = 'color:#f87171;font-size:13px;text-align:center;';
+  s.textContent = '🔴 Koersupdate mislukt - koersen mogelijk verouderd';
+})
 } else if (name === 'Instellingen') {
   alert('Sranangcurrency Pay\nVersie: 1.0 Demo\nTaal: Nederlands\nValuta: EUR\nNetwerk: Solana (niet verbonden)\nGeen echt geld.');
 } else {
