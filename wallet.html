@@ -41,7 +41,9 @@ function action(name) {
     }
 
     alert('Demo: ' + bedrag + ' SRA. Geen echte betaling uitgevoerd.');
-  } else {
+  } else if (name === 'Ontvangen') {
+  alert('Demo ontvangstadres: SRA-DEMO-001. Niet gebruiken voor echte betalingen.');
+} else {
     alert(name + ': dit is een demonstratie.');
   }
 }
