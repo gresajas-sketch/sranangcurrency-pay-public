@@ -91,8 +91,9 @@ if (!status) {
   status.id = 'marktstatus';
   status.style = 'color:#4ade80;font-size:13px;text-align:center;';
   document.getElementById('coins').before(status);
-}
-status.textContent = '🟢 Marktgegevens bijgewerkt: ' + new Date().toLocaleTimeString('nl-BE');
+}status.style.color = '#4ade80';
+status.style.color = '#4ade80';
+  status.textContent = '🟢 Marktgegevens bijgewerkt: ' + new Date().toLocaleTimeString('nl-BE');
 })
 .catch(() => {
   let s = document.getElementById('marktstatus');
