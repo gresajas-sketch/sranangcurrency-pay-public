@@ -58,6 +58,8 @@ function action(name) {
   const bedrag = prompt('Hoeveel SRA wil je wisselen?');
   if (!bedrag || !Number.isFinite(Number(bedrag)) || Number(bedrag) <= 0) return;
   alert('Swap demo: ' + bedrag + ' SRA naar ' + doel + '. Geen echte transactie.');
+} else if (name === 'Koersen') {
+  alert('SRA: Geen marktprijs beschikbaar in deze demo.\nSOL, BTC, ETH en USDC: Live koersen nog niet gekoppeld.');
 } else {
     alert(name + ': dit is een demonstratie.');
   }
