@@ -43,6 +43,10 @@ function action(name) {
     alert('Demo: ' + bedrag + ' SRA. Geen echte betaling uitgevoerd.');
   } else if (name === 'Ontvangen') {
   alert('Demo ontvangstadres: SRA-DEMO-001. Niet gebruiken voor echte betalingen.');
+} else if (name === 'QR betalen') {
+  const bedrag = prompt('Voer een testbedrag in SRA in:');
+  if (!bedrag || !Number.isFinite(Number(bedrag)) || Number(bedrag) <= 0) return;
+  alert('QR-betaaldemo: ' + bedrag + ' SRA. Geen echte betaling uitgevoerd.');
 } else {
     alert(name + ': dit is een demonstratie.');
   }
