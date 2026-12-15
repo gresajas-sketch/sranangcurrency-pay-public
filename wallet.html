@@ -167,8 +167,9 @@ if (localStorage.getItem('sraValuta') === 'srd') {
   grafiek.scrollIntoView({behavior:'smooth'});
  grafiek.textContent = munt + ' / SRD — ' + (rij.querySelector('span')?.textContent || 'Niet beschikbaar');
  const ids = {BTC:'bitcoin',SOL:'solana',ETH:'ethereum',USDT:'tether',USDC:'usd-coin',BNB:'binancecoin',XRP:'ripple',DOGE:'dogecoin'};
-Promise.all([
-  fetch('https://api.coingecko.com/api/v3/coins/'+ids[munt]+'/market_chart?vs_currency=usd&days=7').then(r=>r.json()),
+const dagen = Number(localStorage.getItem('sraDagen')) || 7;
+  Promise.all([
+  fetch('https://api.coingecko.com/api/v3/coins/'+ids[munt]+'/market_chart?vs_currency=usd&days='+dagen).then(r=>r.json()),
   fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json())
 ]).then(([d,fx])=>{
   const koers = fx.rates.SRD;
