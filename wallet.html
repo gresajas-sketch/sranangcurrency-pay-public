@@ -157,7 +157,19 @@ document.getElementById('coins').addEventListener('click', function(e) {
   if (munt === 'SRA') {
   alert('SRA: Coming Soon');
 } else if (munt) {
-document.getElementById('grafiek')?.remove();
+if (localStorage.getItem('sraValuta') === 'srd') {
+  document.getElementById('grafiek')?.remove();
+  const grafiek = document.createElement('div');
+  grafiek.id = 'grafiek';
+  grafiek.style.cssText = 'padding:15px;border:1px solid #d4af37;border-radius:15px;text-align:center;';
+  grafiek.textContent = munt + ' / SRD — grafiek laden...';
+  document.getElementById('coins').after(grafiek);
+  grafiek.scrollIntoView({behavior:'smooth'});
+ grafiek.textContent = munt + ' / SRD — ' + (rij.querySelector('span')?.textContent || 'Niet beschikbaar');
+  return;
+}
+
+    document.getElementById('grafiek')?.remove();
 const grafiek = document.createElement('iframe');
 grafiek.id = 'grafiek';
 grafiek.src = 'https://s.tradingview.com/widgetembed/?symbol=COINBASE:' + munt + (localStorage.getItem('sraValuta') === 'eur' ? 'EUR' : 'USD') + '&interval=60&theme=dark';
