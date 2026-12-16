@@ -195,6 +195,19 @@ grafiek.insertAdjacentHTML('beforeend','<p style="color:#4ade80">Hoogste: SRD '+
 const procent = (p[p.length-1]/p[0]-1)*100;
 grafiek.insertAdjacentHTML('beforeend','<p style="color:'+(procent>=0?'#4ade80':'#f87171')+'">Verandering: '+(procent>=0?'+':'')+procent.toFixed(2)+'%</p>');
 grafiek.querySelectorAll('polyline').forEach(l=>l.setAttribute('stroke',procent>0?'#4ade80':procent<0?'#ef4444':'#d9b65a'));
+const svg = grafiek.querySelector('svg');
+const info = document.createElement('p');
+info.style.color = '#d9b65a';
+info.textContent = 'Beweeg over de grafiek';
+svg.after(info);
+svg.style.touchAction = 'pan-y';
+function toonPrijs(e) {
+const r = svg.getBoundingClientRect();
+const i = Math.max(0,Math.min(p.length-1,Math.round((e.clientX-r.left)/r.width*(p.length-1))));
+info.textContent = new Date(d.prices[i][0]).toLocaleString('nl-NL')+' — SRD '+p[i].toLocaleString('nl-NL');
+}
+svg.addEventListener('pointerdown',toonPrijs);
+svg.addEventListener('pointermove',toonPrijs);
   }).catch(()=>{
 grafiek.insertAdjacentHTML('beforeend','<p>Grafiek tijdelijk niet beschikbaar.</p>');
 });
