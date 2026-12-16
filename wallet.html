@@ -179,7 +179,7 @@ knop.onclick=()=>{
 localStorage.setItem('sraDagen',n);
 rij.click();
 };
-grafiek.appendChild(knop);
+knoppen.appendChild(knop);
 });
   Promise.all([
   fetch('https://api.coingecko.com/api/v3/coins/'+ids[munt]+'/market_chart?vs_currency=usd&days='+dagen).then(r=>r.json()),
