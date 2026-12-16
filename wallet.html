@@ -194,6 +194,7 @@ grafiek.appendChild(knop);
 grafiek.insertAdjacentHTML('beforeend','<p style="color:#4ade80">Hoogste: SRD '+max.toLocaleString('nl-NL')+'</p><p style="color:#f87171">Laagste: SRD '+min.toLocaleString('nl-NL')+'</p>');
 const procent = (p[p.length-1]/p[0]-1)*100;
 grafiek.insertAdjacentHTML('beforeend','<p style="color:'+(procent>=0?'#4ade80':'#f87171')+'">Verandering: '+(procent>=0?'+':'')+procent.toFixed(2)+'%</p>');
+grafiek.querySelectorAll('polyline').forEach(l=>l.setAttribute('stroke',procent>0?'#4ade80':procent<0?'#ef4444':'#d9b65a'));
   }).catch(()=>{
 grafiek.insertAdjacentHTML('beforeend','<p>Grafiek tijdelijk niet beschikbaar.</p>');
 });
