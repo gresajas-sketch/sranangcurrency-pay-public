@@ -190,7 +190,7 @@ grafiek.appendChild(knop);
     (i*300/(p.length-1))+','+
     (140-(v-min)/(max-min||1)*120)
   ).join(' ');
-  grafiek.insertAdjacentHTML('beforeend','<p>'+(dagen===1?'24 uur':dagen+' dagen')+' — SRD (huidige wisselkoers)</p><svg viewBox="0 0 300 160" width="100%"><polyline points="'+punten+'" fill="none" stroke="#d4af37" stroke-width="2"/></svg>');
+grafiek.insertAdjacentHTML('beforeend','<p>'+(dagen===1?'24 uur':dagen+' dagen')+' — SRD (huidige wisselkoers)</p><svg viewBox="-5 0 310 185" width="100%"><g fill="#d9b65a" font-size="10"><text x="0" y="12">SRD '+max.toLocaleString('nl-NL')+'</text><text x="0" y="153">SRD '+min.toLocaleString('nl-NL')+'</text><text x="0" y="178">'+new Date(d.prices[0][0]).toLocaleDateString('nl-NL')+'</text><text x="300" y="178" text-anchor="end">'+new Date(d.prices[d.prices.length-1][0]).toLocaleDateString('nl-NL')+'</text></g><polyline points="'+punten+'" fill="none" stroke="#d4af37" stroke-width="2"/></svg>');
 grafiek.insertAdjacentHTML('beforeend','<p style="color:#4ade80">Hoogste: SRD '+max.toLocaleString('nl-NL')+'</p><p style="color:#f87171">Laagste: SRD '+min.toLocaleString('nl-NL')+'</p>');
 const procent = (p[p.length-1]/p[0]-1)*100;
 grafiek.insertAdjacentHTML('beforeend','<p style="color:'+(procent>=0?'#4ade80':'#f87171')+'">Verandering: '+(procent>=0?'+':'')+procent.toFixed(2)+'%</p>');
