@@ -207,7 +207,7 @@ svg.style.touchAction = 'pan-y';
 function toonPrijs(e) {
 const r = svg.getBoundingClientRect();
 const i = Math.max(0,Math.min(p.length-1,Math.round((e.clientX-r.left)/r.width*(p.length-1))));
-info.textContent = new Date(d.prices[i][0]).toLocaleString('nl-NL')+' — SRD '+p[i].toLocaleString('nl-NL');
+info.textContent = new Date(d.prices[i][0]).toLocaleString('nl-NL') + ' — SRD ' + p[i].toLocaleString('nl-NL',{minimumFractionDigits:2,maximumFractionDigits:2});
 svg.querySelector('#volgPunt')?.remove();
 const x = i*300/(p.length-1);
 const y = 140-(p[i]-min)/(max-min||1)*120;
